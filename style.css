@@ -1,0 +1,245 @@
+body {
+  font-family: "Nunito", Arial, sans-serif;
+  background-color: white;
+  color: black;
+  margin: 0;
+}
+
+header {
+  background-color: darkslategray;
+  color: white;
+  text-align: center;
+  padding: 18px;
+  border-bottom: 4px solid cadetblue;
+}
+
+h1 {
+  margin: 0;
+  font-size: 26px;
+}
+
+h2 {
+  margin: 0 0 10px 0;
+  padding-bottom: 8px;
+  font-size: 18px;
+  color: darkslategray;
+  border-bottom: 2px solid cadetblue;
+}
+
+h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 0 8px 0;
+  padding: 8px 10px;
+  font-size: 15px;
+  color: darkslategray;
+  background-color: gainsboro;
+  border-left: 5px solid darkslategray;
+  border-radius: 4px;
+}
+
+main {
+  display: flex;
+  gap: 15px;
+  box-sizing: border-box;
+  width: 95%;
+  max-width: 1000px;
+  height: 700px;
+  margin: 20px auto;
+  padding: 15px;
+  background-color: white;
+  border: 3px solid darkslategray;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px lightgray;
+}
+
+aside {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 280px;
+}
+
+#results {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  flex: 1;
+  min-width: 0;
+}
+
+.box {
+  box-sizing: border-box;
+  padding: 15px;
+  background-color: whitesmoke;
+  border: 2px solid lightgray;
+  border-radius: 10px;
+  overflow: auto;
+}
+
+aside .box:first-child,
+#results .box:first-child {
+  flex: none;
+}
+
+aside .box:last-child,
+#results .box:last-child {
+  flex: 1;
+  min-height: 0;
+}
+
+#results .box:last-child {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#plan {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+label {
+  display: block;
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  color: darkslategray;
+}
+
+input {
+  font-family: inherit;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 5px;
+  padding: 7px;
+  background-color: white;
+  border: 1px solid cadetblue;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+input:focus {
+  outline: 2px solid cadetblue;
+}
+
+button {
+  font-family: inherit;
+  margin-top: 15px;
+  padding: 8px 16px;
+  background-color: darkslategray;
+  color: white;
+  border: 2px solid darkslategray;
+  border-radius: 5px;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: cadetblue;
+  border-color: cadetblue;
+}
+
+td button, h3 button {
+  margin-top: 0;
+  padding: 4px 8px;
+  background-color: white;
+  color: darkslategray;
+  font-size: 12px;
+}
+
+td button:hover, h3 button:hover {
+  background-color: darkslategray;
+  border-color: darkslategray;
+  color: white;
+}
+
+.toolbar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.toolbar button {
+  margin-top: 5px;
+}
+
+#summary {
+  margin: 0;
+  font-size: 16px;
+  font-weight: bold;
+  color: darkslategray;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+  background-color: white;
+}
+
+th, td {
+  border: 1px solid lightgray;
+  padding: 7px;
+  text-align: left;
+  font-size: 14px;
+}
+
+th {
+  background-color: darkslategray;
+  color: white;
+}
+
+tr:nth-child(even) td {
+  background-color: whitesmoke;
+}
+
+@media (max-width: 700px) {
+  main {
+    flex-direction: column;
+    height: auto;
+  }
+
+  aside {
+    width: auto;
+  }
+
+  #results .box:last-child {
+    height: 400px;
+    flex: none;
+  }
+
+  h1 {
+    font-size: 20px;
+  }
+}
+
+@media print {
+  header, aside, .toolbar, .delete-col {
+    display: none;
+  }
+
+  body, main, .box {
+    background-color: white;
+  }
+
+  main, .box, #results {
+    display: block;
+    height: auto;
+    border: none;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  #plan {
+    overflow: visible;
+  }
+
+  th {
+    background-color: lightgray;
+    color: black;
+  }
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exam Seating Allocation System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Exam Seating Allocation System</h1>
+  </header>
+
+  <main>
+    <aside>
+      <section class="box">
+        <h2>Room &amp; Capacity</h2>
+        <label for="roomNumber">Room Number</label>
+        <input type="text" id="roomNumber" placeholder="e.g. 101">
+
+        <label for="capacity">Capacity</label>
+        <input type="number" id="capacity" placeholder="e.g. 30">
+
+        <button onclick="setRoom()">Set Room</button>
+      </section>
+
+      <section class="box">
+        <h2>Student &amp; Exam Entry</h2>
+        <label for="studentName">Student Name</label>
+        <input type="text" id="studentName">
+
+        <label for="regNo">Reg No.</label>
+        <input type="text" id="regNo">
+
+        <label for="exam">Exam</label>
+        <input type="text" id="exam" placeholder="e.g. Mathematics">
+
+        <label for="examDate">Exam Date</label>
+        <input type="date" id="examDate">
+
+        <button onclick="addStudent()">Add Student</button>
+      </section>
+    </aside>
+
+    <section id="results">
+      <div class="box">
+        <h2>Allocation Report</h2>
+        <p id="summary"></p>
+      </div>
+
+      <div class="box">
+        <div class="toolbar">
+          <input type="text" id="search" placeholder="Search student, reg no. or exam..." onkeyup="showPlan()">
+          <button onclick="window.print()">Print</button>
+        </div>
+        <div id="plan"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
